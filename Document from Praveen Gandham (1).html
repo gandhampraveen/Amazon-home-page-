@@ -1,0 +1,186 @@
+<!doctype html>
+
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>ShopMock — Amazon-style Homepage Mockup</title>
+  <style>
+    :root{
+      --prime:#146eb4;
+      --muted:#6b7280;
+      --card-bg:#ffffff;
+      --page-bg:#f3f4f6;
+      --max-width:1200px;
+    }
+    *{box-sizing:border-box}
+    body{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; margin:0; background:var(--page-bg); color:#111}
+    .container{max-width:var(--max-width); margin:0 auto; padding:0 16px}/* Header */
+header{background:linear-gradient(180deg,#131921 0,#0f1724 120%); color:#fff; padding:10px 0}
+.topbar{display:flex; align-items:center; gap:16px}
+.logo{font-weight:700; font-size:20px; letter-spacing:0.4px; color:#ffd700}
+.search{flex:1; display:flex}
+.search input{flex:1;padding:10px 12px;border-radius:4px 0 0 4px;border:1px solid rgba(255,255,255,0.18);outline:none}
+.search button{padding:10px 14px;border-radius:0 4px 4px 0;border:1px solid rgba(255,255,255,0.18);background:var(--prime);color:#fff;cursor:pointer}
+.icon-btn{background:transparent;border:none;color:#fff;cursor:pointer;padding:6px 8px}
+.nav{display:flex; gap:12px; padding:10px 0; color:#fff; font-size:14px}
+
+/* Hero */
+.hero{margin-top:18px; display:grid; grid-template-columns: 1fr 320px; gap:16px}
+.carousel{background:linear-gradient(90deg,#fff 0,#f8fafc 100%); border-radius:8px; padding:18px; min-height:200px; display:flex; align-items:center}
+.carousel .copy{max-width:56%}
+.carousel h1{margin:0 0 8px;font-size:26px}
+.carousel p{margin:0;color:var(--muted)}
+.promo-card{background:#fff;border-radius:8px;padding:12px; display:flex; flex-direction:column; gap:8px; align-items:center; justify-content:center}
+
+/* Grid */
+.section{margin-top:18px}
+.section h2{margin:6px 0 12px;font-size:18px}
+.grid{display:grid; grid-template-columns:repeat(4,1fr); gap:12px}
+.card{background:var(--card-bg); border-radius:8px; padding:12px; box-shadow:0 1px 3px rgba(0,0,0,0.06);}
+.card img{width:100%; height:160px; object-fit:contain; background:linear-gradient(180deg,#fff,#f7fafc); border-radius:6px}
+.card .title{font-size:14px; margin:8px 0 4px; height:38px; overflow:hidden}
+.price{font-weight:700}
+.rating{color:goldenrod; font-size:13px}
+.add{margin-top:8px;padding:8px;border-radius:6px;border:none;background:var(--prime);color:#fff;width:100%;cursor:pointer}
+
+/* Footer */
+footer{margin-top:24px;padding:24px 0;color:var(--muted); font-size:13px}
+
+/* Responsive */
+@media (max-width:1000px){
+  .hero{grid-template-columns:1fr}
+  .grid{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:600px){
+  .nav{display:none}
+  .grid{grid-template-columns:repeat(1,1fr)}
+  .search input{padding:8px}
+}
+
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="topbar">
+        <div class="logo">ShopMock</div>
+        <div class="search" role="search">
+          <input id="q" placeholder="Search products, brands and more" aria-label="Search" />
+          <button aria-label="Search button">Search</button>
+        </div>
+        <button class="icon-btn" aria-label="Account">Account</button>
+        <button class="icon-btn" aria-label="Cart">Cart (0)</button>
+      </div>
+      <nav class="nav" aria-label="Main navigation">
+        <div>All</div>
+        <div>Today's Deals</div>
+        <div>Customer Service</div>
+        <div>Gift Cards</div>
+        <div>Sell</div>
+      </nav>
+    </div>
+  </header>  <main class="container">
+    <section class="hero">
+      <div class="carousel" id="carousel">
+        <div class="copy">
+          <h1 id="carousel-title">Big Savings, Every Day</h1>
+          <p id="carousel-desc">Discover deals across electronics, home, fashion and more. Free delivery on eligible orders.</p>
+          <div style="margin-top:12px">
+            <button class="add" style="width:auto;padding:8px 12px">Shop deals</button>
+          </div>
+        </div>
+        <div style="flex:1;display:flex;align-items:center;justify-content:center">
+          <img id="carousel-img" src="https://via.placeholder.com/260x140?text=Deal+Banner" alt="promo" style="border-radius:8px; max-width:100%; height:auto" />
+        </div>
+      </div><aside class="promo-card">
+    <h3 style="margin:0">Sign in for the best experience</h3>
+    <p style="margin:0;color:var(--muted);font-size:13px">See personalized recommendations and fast checkout.</p>
+    <div style="display:flex;gap:8px;margin-top:10px;width:100%">
+      <button class="add" style="flex:1">Sign in</button>
+    </div>
+  </aside>
+</section>
+
+<section class="section">
+  <h2>Popular picks</h2>
+  <div class="grid" id="products">
+    <!-- product cards inserted by JS -->
+  </div>
+</section>
+
+<section class="section">
+  <h2>Recommended for you</h2>
+  <div class="grid" id="products2">
+    <!-- more cards -->
+  </div>
+</section>
+
+<footer>
+  <div style="display:flex;gap:24px;flex-wrap:wrap">
+    <div>Conditions of Use</div>
+    <div>Privacy Notice</div>
+    <div>Interest-Based Ads</div>
+    <div>© ShopMock, 2025</div>
+  </div>
+</footer>
+
+  </main>  <script>
+    // Simple sample data
+    const sampleProducts = [
+      {id:1,title:'Wireless Noise-Cancelling Headphones',price:'₹4,999',rating:4.5,img:'https://via.placeholder.com/260x160?text=Headphones'},
+      {id:2,title:'Smart LED TV 43\"',price:'₹21,999',rating:4.3,img:'https://via.placeholder.com/260x160?text=Smart+TV'},
+      {id:3,title:'Espresso Machine',price:'₹9,499',rating:4.0,img:'https://via.placeholder.com/260x160?text=Espresso'},
+      {id:4,title:'Running Shoes - Men',price:'₹2,299',rating:4.6,img:'https://via.placeholder.com/260x160?text=Shoes'},
+      {id:5,title:'Stainless Steel Cookware Set',price:'₹3,199',rating:4.2,img:'https://via.placeholder.com/260x160?text=Cookware'},
+      {id:6,title:'Bluetooth Speaker',price:'₹1,499',rating:4.1,img:'https://via.placeholder.com/260x160?text=Speaker'},
+      {id:7,title:'Fitness Tracker',price:'₹799',rating:3.9,img:'https://via.placeholder.com/260x160?text=Tracker'},
+      {id:8,title:'4-slice Toaster',price:'₹1,099',rating:4.4,img:'https://via.placeholder.com/260x160?text=Toaster'}
+    ];
+
+    function renderGrid(elId, items){
+      const el = document.getElementById(elId);
+      el.innerHTML = '';
+      items.forEach(p=>{
+        const card = document.createElement('div'); card.className='card';
+        card.innerHTML = `
+          <img src="${p.img}" alt="${p.title}"/>
+          <div class="title">${p.title}</div>
+          <div class="price">${p.price}</div>
+          <div class="rating">${'★'.repeat(Math.round(p.rating))} <span style="color:var(--muted);font-size:12px">(${p.rating})</span></div>
+          <button class="add" onclick="addToCart(${p.id})">Add to Cart</button>
+        `;
+        el.appendChild(card);
+      })
+    }
+
+    function addToCart(id){
+      alert('Added product #' + id + ' to cart (demo)');
+    }
+
+    // Render two sections
+    renderGrid('products', sampleProducts.slice(0,4));
+    renderGrid('products2', sampleProducts.slice(4));
+
+    // Carousel rotation (demo)
+    const slides = [
+      {title:'Big Savings, Every Day',desc:'Top deals across categories. Limited time offers.',img:'https://via.placeholder.com/260x140?text=Deal+Banner'},
+      {title:'Upgrade your home',desc:'Home appliances & essentials on offer.',img:'https://via.placeholder.com/260x140?text=Home+Deals'},
+      {title:'Fashion picks for you',desc:'New season styles from popular brands.',img:'https://via.placeholder.com/260x140?text=Fashion'}
+    ];
+    let si = 0;
+    setInterval(()=>{
+      si = (si+1) % slides.length;
+      document.getElementById('carousel-title').textContent = slides[si].title;
+      document.getElementById('carousel-desc').textContent = slides[si].desc;
+      document.getElementById('carousel-img').src = slides[si].img;
+    },4000);
+
+    // Simple keyboard accessibility for search
+    document.querySelector('.search button').addEventListener('click', ()=>{
+      const q = document.getElementById('q').value.trim();
+      if(!q) return alert('Please enter a search term (demo)');
+      alert('Search (demo): ' + q);
+    });
+  </script></body>
+</html>
